@@ -176,9 +176,9 @@ Stories were implemented by AI developer agents following sprint plans. Each sto
 
 | Epic | Stories | Status |
 | --- | --- | --- |
-| **Epic 1: Create and View Todos** | 1-1 Project Setup, 1-2 App Shell, 1-3 Create Todo, 1-4 View List | In Progress |
-| **Epic 2: Complete and Delete Todos** | 2-1 Complete, 2-2 Delete, 2-3 Active/Completed Separation | In Progress |
-| **Epic 3: Manage and Organize** | 3-1 Bulk Delete, 3-2 Drag & Drop Reorder, 3-3 Performance | In Progress |
+| **Epic 1: Create and View Todos** | 1-1 Project Setup, 1-2 App Shell, 1-3 Create Todo, 1-4 View List | Complete |
+| **Epic 2: Complete and Delete Todos** | 2-1 Complete, 2-2 Delete, 2-3 Active/Completed Separation | Complete |
+| **Epic 3: Manage and Organize** | 3-1 Bulk Delete, 3-2 Drag & Drop Reorder, 3-3 Performance | Complete |
 
 ### QA & Test Artifacts
 
