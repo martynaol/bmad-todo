@@ -1,0 +1,50 @@
+:root {
+  /* Color Palette — beige-green-dark */
+  --color-bg: #f5f0eb;
+  --color-surface: #fafaf7;
+  --color-text-primary: #2d2d2d;
+  --color-text-secondary: #6b6b6b;
+  --color-success: #8fae8b;
+  --color-error: #c4756e;
+  --color-danger: #d94f4f;
+  --color-accent: #5b7f5b;
+
+  /* Typography */
+  --font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-title: clamp(2rem, 5vw, 3.5rem);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --line-height-base: 1.6;
+  --line-height-tight: 1.2;
+  --letter-spacing-title: 0.15em;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Layout */
+  --container-max-width: 640px;
+  --container-padding: var(--spacing-md);
+
+  /* Borders & Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}

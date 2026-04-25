@@ -1,0 +1,30 @@
+{
+    "name": "bmad-todo",
+    "private": true,
+    "workspaces": [
+        "shared",
+        "server",
+        "client",
+        "e2e"
+    ],
+    "scripts": {
+        "dev:server": "yarn workspace server dev",
+        "dev:client": "yarn workspace client dev",
+        "build:server": "yarn workspace server build",
+        "build:client": "yarn workspace client build",
+        "start:server": "yarn workspace server start",
+        "test": "yarn workspace server test",
+        "test:api": "yarn workspace server test",
+        "test:e2e": "yarn workspace e2e test",
+        "lint": "eslint . --ext .ts,.tsx",
+        "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+        "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\""
+    },
+    "devDependencies": {
+        "@typescript-eslint/eslint-plugin": "^7.0.0",
+        "@typescript-eslint/parser": "^7.0.0",
+        "eslint": "^8.57.0",
+        "prettier": "^3.2.0",
+        "typescript": "^5.4.0"
+    }
+}

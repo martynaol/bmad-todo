@@ -1,0 +1,39 @@
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: 0;
+  margin: var(--spacing-md) 0 0;
+}
+
+.todo-list__separator {
+  list-style: none;
+  height: 1px;
+  background-color: var(--color-text-secondary);
+  opacity: 0.2;
+  margin: var(--spacing-xs) 0;
+}
+
+.todo-list__bulk-delete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: var(--spacing-sm);
+}
+
+.todo-list__bulk-delete-button {
+  background: none;
+  border: none;
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--color-danger);
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-fast);
+  line-height: 1;
+}
+
+.todo-list__bulk-delete-button:hover {
+  background-color: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}

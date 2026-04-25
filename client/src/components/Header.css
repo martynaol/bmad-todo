@@ -1,0 +1,13 @@
+.header {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.header__title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--letter-spacing-title);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+  user-select: none;
+}

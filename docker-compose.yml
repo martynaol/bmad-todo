@@ -1,0 +1,80 @@
+services:
+  # ---- Backend API ----
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "${SERVER_PORT:-3001}:3001"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=3001
+      - DB_PATH=/app/server/data/todos.db
+    volumes:
+      - server-data:/app/server/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:3001/health",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # ---- Backend (dev mode with hot-reload) ----
+  server-dev:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      target: builder
+    command: [ "yarn", "workspace", "server", "dev" ]
+    ports:
+      - "${SERVER_PORT:-3001}:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - DB_PATH=/app/server/data/todos.db
+    volumes:
+      - ./server/src:/app/server/src:ro
+      - ./shared:/app/shared:ro
+      - server-data:/app/server/data
+    profiles:
+      - dev
+
+  # ---- Client ----
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    ports:
+      - "${CLIENT_PORT:-3000}:3000"
+    environment:
+      - VITE_API_URL=http://server:3001
+    depends_on:
+      server:
+        condition: service_healthy
+
+  # ---- E2E Tests ----
+  e2e:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      target: builder
+    command: [ "yarn", "workspace", "e2e", "test" ]
+    environment:
+      - BASE_URL=http://server:3001
+    depends_on:
+      server:
+        condition: service_healthy
+    profiles:
+      - test
+
+volumes:
+  server-data:

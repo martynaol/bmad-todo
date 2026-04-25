@@ -1,0 +1,8 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "npx vite": true,
+    "npx jest": true,
+    "lsof": true,
+    "npx tsc": true
+  }
+}

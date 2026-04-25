@@ -1,0 +1,63 @@
+.bulk-delete-confirm {
+  overflow: hidden;
+  animation: bulk-delete-expand var(--transition-normal) ease-out;
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bulk-delete-confirm__message {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.bulk-delete-confirm__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.bulk-delete-confirm__button {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.bulk-delete-confirm__button:hover {
+  opacity: 0.85;
+}
+
+.bulk-delete-confirm__button--danger {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+.bulk-delete-confirm__button--cancel {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-text-secondary);
+}
+
+@keyframes bulk-delete-expand {
+  from {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    max-height: 100px;
+    opacity: 1;
+    padding-top: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+  }
+}
